@@ -1,6 +1,3 @@
-# ------------------------------------------------------------------
-# Konfigurasi database (default Laragon: user root tanpa password)
-# ------------------------------------------------------------------
 DB_CONFIG = {
     "host": "localhost",
     "port": 3306,
@@ -18,20 +15,15 @@ SEED_PRODUCTS = [
     (6, "Cokelat Batang", 12000, 6),
 ]
 
-# Uang yang dimasukkan harus bilangan bulat ribuan: 1000, 2000, 3000, ... (bukan 3500)
 KELIPATAN_UANG = 1000
-MAX_ISI_KEMBALIAN = 1_000_000  # batas sekali isi uang kembalian oleh admin
-MAX_UANG_DI_MESIN = 200_000  # batas total uang pembeli yang ditahan sekaligus
+MAX_ISI_KEMBALIAN = 1_000_000
+MAX_UANG_DI_MESIN = 200_000  
 
-# Batasan data barang (dipakai di validasi form admin & constraint database)
 KODE_MIN, KODE_MAX = 1, 99
 HARGA_MIN, HARGA_MAX = 500, 100_000
 STOK_MIN, STOK_MAX = 0, 50
 NAMA_MAX = 30
 
-# ==================================================================
-# Lapisan database
-# ==================================================================
 class Database:
     def __init__(self, config: dict):
         self.config = config
@@ -44,7 +36,6 @@ class Database:
         return mysql.connector.connect(**cfg)
 
     def _ensure_schema(self):
-        """Buat database, tabel, dan data awal jika belum ada."""
         db_name = self.config["database"]
         conn = self.connect(with_db=False)
         cur = conn.cursor()
@@ -94,16 +85,14 @@ class Database:
             ) ENGINE=InnoDB
             """
         )
-        # Tabel lama masih memakai nama kolom 'kembalian' -> ganti jadi 'sisa_uang'
+        
         cur.execute(
             "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = "
-            "DATABASE() AND TABLE_NAME = 'transactions' AND COLUMN_NAME = 'kembalian'"
+            "DATABASE() AND TABLE_NAME = 'transactions' AND COLUMN_NAME = 'sisa_uang'"
         )
         if cur.fetchone()[0]:
             cur.execute("ALTER TABLE transactions RENAME COLUMN kembalian TO sisa_uang")
 
-        # Riwayat penarikan saldo oleh admin (tanpa foreign key ke admins supaya
-        # cara reset password dengan TRUNCATE admins tetap bisa dipakai)
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS penarikan (
@@ -114,7 +103,7 @@ class Database:
             ) ENGINE=InnoDB
             """
         )
-        # Riwayat pengisian uang kembalian ke mesin oleh admin
+        
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS pengisian (
