@@ -126,7 +126,7 @@ class Database:
             ) ENGINE=InnoDB
             """
         )
-        # Belum ada admin sama sekali -> buat akun-akun awal
+        
         cur.execute("SELECT COUNT(*) FROM admins")
         if cur.fetchone()[0] == 0:
             for username in ADMIN_AWAL:
@@ -193,7 +193,7 @@ class Database:
             return f"Nama '{r['nama']}' sudah ada (kode {r['kode']})."
         return None
 
-    # ---------- READ ----------
+    
     def get_products(self):
         conn = self.connect()
         cur = conn.cursor(dictionary=True)
@@ -260,10 +260,7 @@ class Database:
         return rows
 
     def get_rekap(self) -> dict:
-        """
-        Rekap pembukuan:
-        total penjualan + total pengisian - total penarikan seharusnya = saldo mesin.
-        """
+        
         conn = self.connect()
         cur = conn.cursor()
         cur.execute("SELECT COALESCE(SUM(harga), 0) FROM transactions")
@@ -279,7 +276,7 @@ class Database:
                 "saldo": saldo, "seharusnya": penjualan + pengisian - penarikan}
 
     def isi_saldo(self, admin_username: str, jumlah: int) -> int:
-        """Admin memasukkan uang ke mesin untuk persediaan kembalian. Dicatat."""
+        
         conn = self.connect()
         try:
             conn.start_transaction()
@@ -297,7 +294,7 @@ class Database:
         finally:
             conn.close()
 
-    # ---------- CREATE / UPDATE / DELETE ----------
+    
     def add_product(self, kode, nama, harga, stok):
         conn = self.connect()
         cur = conn.cursor()
