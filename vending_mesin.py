@@ -49,27 +49,23 @@ SEED_PRODUCTS = [
     (6, "Cokelat Batang", 12000, 6),
 ]
 
-# Uang yang dimasukkan harus bilangan bulat ribuan: 1000, 2000, 3000, ... (bukan 3500)
 KELIPATAN_UANG = 1000
-MAX_ISI_KEMBALIAN = 1_000_000  # batas sekali isi uang kembalian oleh admin
-MAX_UANG_DI_MESIN = 200_000  # batas total uang pembeli yang ditahan sekaligus
+MAX_ISI_KEMBALIAN = 1_000_000  
+MAX_UANG_DI_MESIN = 200_000  
 
-# Batasan data barang (dipakai di validasi form admin & constraint database)
 KODE_MIN, KODE_MAX = 1, 99
 HARGA_MIN, HARGA_MAX = 500, 100_000
 STOK_MIN, STOK_MAX = 0, 50
 NAMA_MAX = 30
 
-# Login admin
 ADMIN_AWAL = ("admin_vinzzz", "admin_key", "admin_zan", "admin_zril")
-DEFAULT_ADMIN_PASS = "admin123"   # password awal semua akun, WAJIB diganti saat login pertama
+DEFAULT_ADMIN_PASS = "admin123"   
 PASSWORD_MIN = 6
-MAX_GAGAL_LOGIN = 3               # salah 3x berturut-turut -> dikunci
+MAX_GAGAL_LOGIN = 3             
 LAMA_KUNCI_DETIK = 30
 
 PECAHAN_CEPAT = [2000, 5000, 10000, 20000, 50000]
 
-# Warna tema
 BODY = "#b71c1c"
 BODY_DARK = "#7f0000"
 GLASS = "#d6eef8"
